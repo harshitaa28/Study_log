@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90-Day Study Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F1A;
+    --surface:#141B2B;
+    --surface2:#1B2438;
+    --border:#27314A;
+    --text:#E9ECF4;
+    --muted:#8B93A7;
+    --accent:#F2A93B;
+    --accent-soft:rgba(242,169,59,0.16);
+    --good:#4FBA8A;
+    --good-soft:rgba(79,186,138,0.18);
+    --bad:#E0616B;
+    --bad-soft:rgba(224,97,107,0.14);
+    --radius:12px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  body.light{
+    --bg:#F3F1EC;
+    --surface:#FFFFFF;
+    --surface2:#EDEAE2;
+    --border:#DAD5C8;
+    --text:#1B1F2A;
+    --muted:#68697a;
+    --accent:#B9791F;
+    --accent-soft:rgba(185,121,31,0.14);
+    --good:#2F8F63;
+    --good-soft:rgba(47,143,99,0.14);
+    --bad:#C23F49;
+    --bad-soft:rgba(194,63,73,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    transition:background .25s ease, color .25s ease;
+    padding-bottom:60px;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--accent-soft);}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px;}
+
+  /* HERO */
+  .hero{
+    padding:56px 20px 40px;
+    max-width:1040px;margin:0 auto;
+    border-bottom:1px solid var(--border);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    letter-spacing:.14em;
+    font-size:12px;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(32px,6vw,52px);
+    margin:0 0 22px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+  }
+  .day-big{
+    font-family:var(--display);
+    font-size:clamp(64px,12vw,110px);
+    font-weight:700;
+    line-height:1;
+    letter-spacing:-0.03em;
+  }
+  .day-big span{color:var(--accent);}
+  .stat-row{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    margin-top:26px;
+  }
+  .stat{
+    min-width:110px;
+  }
+  .stat .num{
+    font-family:var(--display);
+    font-size:28px;
+    font-weight:600;
+  }
+  .stat .label{
+    font-size:12px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-top:2px;
+  }
+  .top-controls{
+    position:absolute;
+    top:24px;right:20px;
+    display:flex;gap:8px;
+  }
+  .icon-btn{
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:8px;
+    width:38px;height:38px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    font-size:16px;
+  }
+  .icon-btn:hover{border-color:var(--accent);}
+
+  section.panel, .why-card{
+    max-width:1040px;margin:28px auto 0;
+    padding:26px 24px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+  }
+  .why-card{margin-top:26px;}
+  .why-card .eyebrow{margin-bottom:10px;}
+  .why-card textarea{
+    width:100%;
+    min-height:54px;
+    background:transparent;
+    border:none;
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    resize:vertical;
+    outline:none;
+    font-style:italic;
+  }
+  .why-card textarea::placeholder{color:var(--muted);}
+
+  h2{
+    font-family:var(--display);
+    font-size:19px;
+    margin:0 0 18px;
+    font-weight:600;
+  }
+
+  .grid-two{
+    max-width:1040px;margin:28px auto 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  .grid-two .panel{margin:0;}
+
+  label{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-bottom:6px;
+  }
+  input, select, textarea{
+    width:100%;
+    background:var(--surface2);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:8px;
+    padding:10px 12px;
+    font-family:var(--body);
+    font-size:14px;
+    outline:none;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--accent);}
+  .field{margin-bottom:14px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  button.primary{
+    background:var(--accent);
+    color:#1a1206;
+    border:none;
+    font-weight:600;
+    padding:11px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-family:var(--body);
+    font-size:14px;
+  }
+  button.primary:hover{filter:brightness(1.08);}
+  button.ghost{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:13px;
+  }
+  button.ghost:hover{border-color:var(--accent);}
+  button.small{padding:5px 10px;font-size:12px;}
+  button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;
+  }
+
+  /* Timer */
+  .timer-display{
+    font-family:var(--display);
+    font-size:56px;
+    text-align:center;
+    margin:6px 0 18px;
+    letter-spacing:.02em;
+  }
+  .timer-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+  .timer-presets{display:flex;gap:8px;justify-content:center;margin-bottom:16px;}
+  .timer-note{
+    text-align:center;color:var(--muted);font-size:13px;margin-top:6px;
+  }
+  .timer-log-cta{
+    display:none;
+    text-align:center;
+    margin-top:14px;
+    padding:12px;
+    background:var(--good-soft);
+    border-radius:8px;
+  }
+  .timer-log-cta.show{display:block;}
+
+  /* Ledger grid */
+  .ledger-legend{
+    display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;font-size:12px;color:var(--muted);
+  }
+  .ledger-legend .dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:middle;}
+  .ledger-grid{
+    display:grid;
+    grid-template-columns:repeat(10,1fr);
+    gap:6px;
+  }
+  .cell{
+    aspect-ratio:1;
+    border-radius:5px;
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+    position:relative;
+    cursor:default;
+  }
+  .cell.future{background:transparent;}
+  .cell.missed{background:var(--bad-soft);color:var(--bad);border-color:transparent;}
+  .cell.partial{background:var(--accent-soft);color:var(--accent);border-color:transparent;}
+  .cell.hit{background:var(--good);color:#08251a;border-color:transparent;font-weight:600;}
+  .cell.today{box-shadow:0 0 0 2px var(--accent);}
+  .cell .milestone-tick{
+    position:absolute;top:-4px;right:-4px;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+  }
+
+  /* Week bars */
+  .week-bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-bottom:10px;}
+  .week-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .week-bar{
+    width:100%;
+    background:var(--accent);
+    border-radius:5px 5px 0 0;
+    min-height:2px;
+  }
+  .week-bar-label{font-size:11px;color:var(--muted);margin-top:8px;font-family:var(--mono);}
+  .week-bar-min{font-size:11px;color:var(--text);margin-bottom:4px;font-family:var(--mono);}
+
+  /* Pie */
+  .pie-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+  .pie{
+    width:150px;height:150px;border-radius:50%;
+    flex-shrink:0;
+  }
+  .pie-legend{flex:1;min-width:180px;}
+  .pie-legend-item{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;margin-bottom:8px;
+  }
+  .pie-legend-item .dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+  .pie-legend-item .amt{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:12px;}
+  .empty-note{color:var(--muted);font-size:13px;}
+
+  /* Subject chips */
+  .subject-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .chip{
+    border:1px solid var(--border);
+    background:var(--surface2);
+    color:var(--text);
+    padding:7px 13px;
+    border-radius:20px;
+    font-size:13px;
+    cursor:pointer;
+    display:flex;align-items:center;gap:6px;
+  }
+  .chip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .chip.active{border-color:var(--accent);background:var(--accent-soft);font-weight:600;}
+  .chip:hover{border-color:var(--accent);}
+
+  /* Focus areas */
+  .focus-item{margin-bottom:16px;}
+  .focus-item:last-child{margin-bottom:0;}
+  .focus-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+  .focus-top .fname{font-weight:600;display:flex;align-items:center;gap:7px;}
+  .focus-top .fname .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .focus-top .famt{color:var(--muted);font-family:var(--mono);}
+  .bar-track{height:8px;border-radius:5px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;}
+  .bar-fill{height:100%;border-radius:5px;}
+  .cs-toggle-row{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted);}
+  .cs-toggle-row input{width:auto;}
+  .weekly-target-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  .weekly-target-grid .field label{font-size:11px;}
+
+  /* Entries */
+  .entries-toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+  .entries-toolbar select, .entries-toolbar input{width:auto;min-width:150px;}
+  .entry{
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+  .entry-date{font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .entry-subject{
+    display:inline-block;
+    font-size:12px;
+    padding:3px 9px;
+    border-radius:20px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-weight:600;
+    margin-left:8px;
+  }
+  .entry-minutes{font-family:var(--mono);font-size:13px;color:var(--muted);}
+  .entry-body{margin-top:8px;font-size:14px;}
+  .entry-body .completed{margin-bottom:4px;}
+  .entry-body .notes, .entry-body .reflection{color:var(--muted);font-size:13px;margin-top:4px;}
+  .entry-actions{display:flex;gap:6px;}
+
+  /* Milestones */
+  .milestone-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .milestone-badge{
+    padding:8px 14px;border-radius:8px;
+    border:1px solid var(--border);
+    font-family:var(--mono);font-size:13px;
+    color:var(--muted);
+  }
+  .milestone-badge.reached{
+    border-color:var(--good);
+    color:var(--good);
+    background:var(--good-soft);
+  }
+  .certificate{
+    margin-top:20px;
+    padding:28px;
+    border:2px solid var(--accent);
+    border-radius:var(--radius);
+    text-align:center;
+  }
+  .certificate h3{font-family:var(--display);font-size:24px;margin:0 0 6px;}
+  .certificate .cert-name{
+    font-family:var(--display);font-size:30px;color:var(--accent);margin:14px 0;
+  }
+  .certificate input{
+    text-align:center;background:transparent;border:none;border-bottom:1px dashed var(--border);
+    font-family:var(--display);font-size:24px;color:var(--accent);
+  }
+
+  /* settings */
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .settings-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .danger-btn{border-color:var(--bad);color:var(--bad);}
+
+  footer{
+    max-width:1040px;margin:40px auto 0;padding:0 24px;
+    color:var(--muted);font-size:12px;text-align:center;
+  }
+
+  @media (max-width:720px){
+    .grid-two, .settings-grid{grid-template-columns:1fr;}
+    .row2{grid-template-columns:1fr;}
+    .ledger-grid{grid-template-columns:repeat(6,1fr);}
+    .top-controls{position:static;justify-content:flex-end;margin-bottom:20px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+  @media print{
+    body *{visibility:hidden;}
+    .certificate, .certificate *{visibility:visible;}
+    .certificate{position:absolute;top:0;left:0;width:100%;border:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top-controls">
+    <button class="icon-btn" id="themeToggle" title="Toggle light/dark" aria-label="Toggle theme">◐</button>
+  </div>
+  <div class="eyebrow">The <span id="totalDaysLabel">90</span>-Day Challenge</div>
+  <h1>Study Ledger</h1>
+  <div class="day-big">DAY <span id="dayIndexBig">1</span> / <span id="totalDaysBig">90</span></div>
+  <div class="stat-row">
+    <div class="stat"><div class="num" id="statStreak">0</div><div class="label">Current streak</div></div>
+    <div class="stat"><div class="num" id="statLongest">0</div><div class="label">Longest streak</div></div>
+    <div class="stat"><div class="num" id="statHours">0</div><div class="label">Total hours</div></div>
+    <div class="stat"><div class="num" id="statAvg">0</div><div class="label">Avg min/day</div></div>
+  </div>
+</header>
+
+<div class="why-card">
+  <div class="eyebrow">Why I'm doing this</div>
+  <textarea id="whyText" placeholder="Write the reason you started — read it on the hard days."></textarea>
+</div>
+
+<div class="grid-two">
+  <div class="panel">
+    <h2>Log today</h2>
+    <form id="entryForm">
+      <div class="row2">
+        <div class="field">
+          <label for="fDate">Date</label>
+          <input type="date" id="fDate" required>
+        </div>
+        <div class="field">
+          <label for="fMinutes">Minutes studied</label>
+          <input type="number" id="fMinutes" min="1" placeholder="60" required>
+        </div>
+      </div>
+      <div class="field">
+        <label>Subject</label>
+        <div class="subject-chips" id="subjectChips"></div>
+        <input type="text" id="fSubject" list="subjectList" placeholder="Tap a subject above, or type a custom one" required>
+        <datalist id="subjectList"></datalist>
+      </div>
+      <div class="field">
+        <label for="fCompleted">What you completed</label>
+        <input type="text" id="fCompleted" placeholder="e.g. Finished chapter 4 problem set">
+      </div>
+      <div class="field">
+        <label for="fNotes">Notes</label>
+        <textarea id="fNotes" rows="2" placeholder="Anything worth remembering"></textarea>
+      </div>
+      <div class="field">
+        <label for="fReflection">Reflection — what went well / what didn't</label>
+        <textarea id="fReflection" rows="2" placeholder="Optional end-of-day reflection"></textarea>
+      </div>
+      <input type="hidden" id="fEditId">
+      <button type="submit" class="primary" id="submitBtn">Add entry</button>
+      <button type="button" class="ghost" id="cancelEditBtn" style="display:none;">Cancel edit</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Focus timer</h2>
+    <div class="timer-display" id="timerDisplay">25:00</div>
+    <div class="timer-presets">
+      <button class="ghost small" data-mins="25">25 min</button>
+      <button class="ghost small" data-mins="50">50 min</button>
+      <button class="ghost small" data-mins="90">90 min</button>
+    </div>
+    <div class="timer-controls">
+      <button class="primary" id="timerStart">Start</button>
+      <button class="ghost" id="timerPause">Pause</button>
+      <button class="ghost" id="timerReset">Reset</button>
+    </div>
+    <div class="timer-note">Session logs to today automatically when it finishes.</div>
+    <div class="timer-log-cta" id="timerLogCta">
+      Session complete — <span id="timerLogMins"></span> min added to today. Fill in the subject below to save it.
+    </div>
+  </div>
+</div>
+
+<section class="panel">
+  <h2><span id="ledgerTitleDays">90</span>-day ledger</h2>
+  <div class="ledger-legend">
+    <span><span class="dot" style="background:var(--good)"></span>Target hit</span>
+    <span><span class="dot" style="background:var(--accent)"></span>Studied, under target</span>
+    <span><span class="dot" style="background:var(--bad)"></span>Missed</span>
+    <span><span class="dot" style="background:var(--border)"></span>Upcoming</span>
+    <span>● milestone day</span>
+  </div>
+  <div class="ledger-grid" id="ledgerGrid"></div>
+</section>
+
+<div class="grid-two">
+  <div class="panel">
+    <h2>Last 7 days</h2>
+    <div class="week-bars" id="weekBars"></div>
+  </div>
+  <div class="panel">
+    <h2>By subject</h2>
+    <div class="pie-wrap" id="pieWrap">
+      <p class="empty-note">Log a few entries to see your subject breakdown.</p>
+    </div>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>Focus areas — this week</h2>
+  <div id="focusAreas"></div>
+</section>
+
+<section class="panel">
+  <h2>Entries</h2>
+  <div class="entries-toolbar">
+    <select id="filterSubject"><option value="">All subjects</option></select>
+    <input type="text" id="searchEntries" placeholder="Search notes / completed...">
+  </div>
+  <div id="entriesList"></div>
+</section>
+
+<section class="panel">
+  <h2>Milestones</h2>
+  <div class="milestone-row" id="milestoneRow"></div>
+  <div class="certificate" id="certificate" style="display:none;">
+    <div class="eyebrow" style="justify-content:center;">Certificate of Completion</div>
+    <h3>90 Days of Consistent Study</h3>
+    <input type="text" id="certName" class="cert-name" placeholder="Your name" value="">
+    <p id="certStats" style="color:var(--muted);"></p>
+    <button class="ghost" id="printCert" style="margin-top:14px;">Print certificate</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Settings & data</h2>
+  <div class="settings-grid">
+    <div class="field">
+      <label for="startDate">Challenge start date</label>
+      <input type="date" id="startDate">
+    </div>
+    <div class="field">
+      <label for="totalDaysInput">Challenge length (days)</label>
+      <input type="number" id="totalDaysInput" min="1">
+    </div>
+    <div class="field">
+      <label for="dailyTarget">Daily target (minutes)</label>
+      <input type="number" id="dailyTarget" min="1">
+    </div>
+  </div>
+  <div class="settings-actions" style="margin-top:0;">
+    <button class="ghost" id="extend30">+30 days</button>
+    <button class="ghost" id="extend90">+90 days</button>
+  </div>
+  <div class="cs-toggle-row">
+    <input type="checkbox" id="showCsToggle">
+    <label for="showCsToggle" style="margin:0;text-transform:none;letter-spacing:normal;">Include CS Fundamentals as an active subject (uncheck if you're skipping it for now)</label>
+  </div>
+  <div class="weekly-target-grid" id="weeklyTargetGrid"></div>
+  <div class="settings-actions">
+    <button class="ghost" id="exportJson">Export JSON</button>
+    <button class="ghost" id="exportCsv">Export CSV</button>
+    <button class="ghost" id="importBtn">Import JSON</button>
+    <input type="file" id="importFile" accept="application/json" style="display:none;">
+    <button class="ghost danger-btn" id="resetAll">Reset all data</button>
+  </div>
+</section>
+
+<footer>Your data is stored only in this browser (localStorage). Export a backup now and then.</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'studyLedger90';
+  // Fixed subjects for this challenge, in display order. Custom-typed subjects still work
+  // and fall back to the OTHER_COLORS cycle below.
+  const CORE_SUBJECTS = [
+    {name:'DSA', color:'#F2A93B'},
+    {name:'Web Development', color:'#4FBA8A'},
+    {name:'Python', color:'#6C8EF5'},
+    {name:'CS Fundamentals', color:'#C77DFF', optional:true}
+  ];
+  const OTHER_COLORS = ['#E0616B','#35C7C1','#FF9F6B','#8AC24A'];
+  function colorForSubject(name){
+    const core = CORE_SUBJECTS.find(s=>s.name===name);
+    if(core) return core.color;
+    // stable-ish fallback color for custom subjects, based on name hash
+    let hash = 0;
+    for(let i=0;i<name.length;i++) hash = (hash*31 + name.charCodeAt(i)) % OTHER_COLORS.length;
+    return OTHER_COLORS[Math.abs(hash) % OTHER_COLORS.length];
+  }
+  const SUBJECT_COLORS = ['#F2A93B','#4FBA8A','#6C8EF5','#E0616B','#C77DFF','#35C7C1','#FF9F6B','#8AC24A'];
+  const todayStr = () => new Date().toISOString().slice(0,10);
+
+  function loadState(){
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      try {
+        const parsed = JSON.parse(raw);
+        if(parsed.showCS === undefined) parsed.showCS = true;
+        if(!parsed.totalDays) parsed.totalDays = 90;
+        if(!parsed.subjectTargets){
+          parsed.subjectTargets = {'DSA':300,'Web Development':300,'Python':300,'CS Fundamentals':180};
+        }
+        return parsed;
+      } catch(e){ /* fall through */ }
+    }
+    return {
+      startDate: todayStr(),
+      totalDays: 90,
+      dailyTargetMinutes: 60,
+      why: '',
+      theme: 'dark',
+      showCS: true,
+      subjectTargets: {'DSA':300,'Web Development':300,'Python':300,'CS Fundamentals':180},
+      entries: []
+    };
+  }
+  function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  let state = loadState();
+  let editingId = null;
+
+  // ---------- date helpers ----------
+  function parseDate(d){ const [y,m,day] = d.split('-').map(Number); return new Date(y, m-1, day); }
+  function daysBetween(a,b){ // a,b = 'YYYY-MM-DD'
+    const A = parseDate(a), B = parseDate(b);
+    return Math.round((B - A) / 86400000);
+  }
+  function addDays(dateStr, n){
+    const d = parseDate(dateStr);
+    d.setDate(d.getDate()+n);
+    return d.toISOString().slice(0,10);
+  }
+  function currentDayIndex(){
+    return daysBetween(state.startDate, todayStr()) + 1; // day 1 = start date
+  }
+
+  // ---------- init form defaults ----------
+  document.getElementById('fDate').value = todayStr();
+  document.getElementById('startDate').value = state.startDate;
+  document.getElementById('totalDaysInput').value = state.totalDays;
+  document.getElementById('dailyTarget').value = state.dailyTargetMinutes;
+  document.getElementById('whyText').value = state.why;
+  if(state.theme === 'light'){ document.body.classList.add('light'); }
+
+  // ---------- theme ----------
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    document.body.classList.toggle('light');
+    state.theme = document.body.classList.contains('light') ? 'light' : 'dark';
+    saveState();
+  });
+
+  // ---------- why text ----------
+  let whyTimer;
+  document.getElementById('whyText').addEventListener('input', (e)=>{
+    clearTimeout(whyTimer);
+    whyTimer = setTimeout(()=>{ state.why = e.target.value; saveState(); }, 400);
+  });
+
+  // ---------- settings ----------
+  document.getElementById('startDate').addEventListener('change', (e)=>{
+    state.startDate = e.target.value;
+    saveState(); renderAll();
+  });
+  document.getElementById('totalDaysInput').addEventListener('change', (e)=>{
+    const val = Math.max(1, Number(e.target.value) || 90);
+    state.totalDays = val;
+    saveState(); renderAll();
+  });
+  document.getElementById('extend30').addEventListener('click', ()=>{
+    state.totalDays += 30;
+    document.getElementById('totalDaysInput').value = state.totalDays;
+    saveState(); renderAll();
+  });
+  document.getElementById('extend90').addEventListener('click', ()=>{
+    state.totalDays += 90;
+    document.getElementById('totalDaysInput').value = state.totalDays;
+    saveState(); renderAll();
+  });
+  document.getElementById('dailyTarget').addEventListener('change', (e)=>{
+    state.dailyTargetMinutes = Number(e.target.value) || 60;
+    saveState(); renderAll();
+  });
+  document.getElementById('showCsToggle').checked = state.showCS;
+  document.getElementById('showCsToggle').addEventListener('change', (e)=>{
+    state.showCS = e.target.checked;
+    saveState(); renderAll();
+  });
+
+  function renderWeeklyTargetInputs(){
+    const grid = document.getElementById('weeklyTargetGrid');
+    const visible = CORE_SUBJECTS.filter(s => !s.optional || state.showCS);
+    grid.innerHTML = visible.map(s => `
+      <div class="field">
+        <label>${escapeHtml(s.name)} weekly target (min)</label>
+        <input type="number" min="0" step="30" value="${state.subjectTargets[s.name] ?? 300}" data-subject="${escapeHtml(s.name)}" class="weekly-target-input">
+      </div>
+    `).join('');
+    grid.querySelectorAll('.weekly-target-input').forEach(inp=>{
+      inp.addEventListener('change', (e)=>{
+        state.subjectTargets[e.target.dataset.subject] = Number(e.target.value) || 0;
+        saveState(); renderAll();
+      });
+    });
+  }
+
+  // ---------- entry form ----------
+  const form = document.getElementById('entryForm');
+  const cancelEditBtn = document.getElementById('cancelEditBtn');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const entry = {
+      id: editingId || (Date.now().toString(36) + Math.random().toString(36).slice(2,6)),
+      date: document.getElementById('fDate').value,
+      subject: document.getElementById('fSubject').value.trim() || 'General',
+      minutes: Number(document.getElementById('fMinutes').value) || 0,
+      completed: document.getElementById('fCompleted').value.trim(),
+      notes: document.getElementById('fNotes').value.trim(),
+      reflection: document.getElementById('fReflection').value.trim(),
+    };
+    if(editingId){
+      const idx = state.entries.findIndex(x=>x.id===editingId);
+      if(idx>-1) state.entries[idx] = entry;
+      editingId = null;
+      cancelEditBtn.style.display='none';
+      document.getElementById('submitBtn').textContent = 'Add entry';
+    } else {
+      state.entries.push(entry);
+    }
+    saveState();
+    form.reset();
+    document.getElementById('fDate').value = todayStr();
+    renderAll();
+  });
+  cancelEditBtn.addEventListener('click', ()=>{
+    editingId = null;
+    form.reset();
+    document.getElementById('fDate').value = todayStr();
+    cancelEditBtn.style.display='none';
+    document.getElementById('submitBtn').textContent = 'Add entry';
+  });
+
+  function renderSubjectChips(){
+    const container = document.getElementById('subjectChips');
+    const visible = CORE_SUBJECTS.filter(s => !s.optional || state.showCS);
+    const current = document.getElementById('fSubject').value;
+    container.innerHTML = visible.map(s => `
+      <button type="button" class="chip ${s.name===current?'active':''}" data-subject="${escapeHtml(s.name)}">
+        <span class="dot" style="background:${s.color}"></span>${escapeHtml(s.name)}
+      </button>
+    `).join('');
+    container.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        document.getElementById('fSubject').value = chip.dataset.subject;
+        renderSubjectChips();
+      });
+    });
+  }
+  document.getElementById('fSubject').addEventListener('input', renderSubjectChips);
+
+  function startEdit(id){
+    const entry = state.entries.find(x=>x.id===id);
+    if(!entry) return;
+    editingId = id;
+    document.getElementById('fDate').value = entry.date;
+    document.getElementById('fMinutes').value = entry.minutes;
+    document.getElementById('fSubject').value = entry.subject;
+    document.getElementById('fCompleted').value = entry.completed;
+    document.getElementById('fNotes').value = entry.notes;
+    document.getElementById('fReflection').value = entry.reflection;
+    document.getElementById('submitBtn').textContent = 'Save changes';
+    cancelEditBtn.style.display='inline-block';
+    window.scrollTo({top: form.getBoundingClientRect().top + window.scrollY - 20, behavior:'smooth'});
+  }
+  function deleteEntry(id){
+    if(!confirm('Delete this entry?')) return;
+    state.entries = state.entries.filter(x=>x.id!==id);
+    saveState();
+    renderAll();
+  }
+
+  // ---------- timer ----------
+  let timerSeconds = 25*60;
+  let timerTotal = 25*60;
+  let timerInterval = null;
+  const timerDisplay = document.getElementById('timerDisplay');
+  function formatTime(s){
+    const m = Math.floor(s/60), sec = s%60;
+    return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+  }
+  function renderTimer(){ timerDisplay.textContent = formatTime(timerSeconds); }
+  document.querySelectorAll('.timer-presets button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      clearInterval(timerInterval); timerInterval=null;
+      timerTotal = Number(btn.dataset.mins)*60;
+      timerSeconds = timerTotal;
+      renderTimer();
+    });
+  });
+  document.getElementById('timerStart').addEventListener('click', ()=>{
+    if(timerInterval) return;
+    timerInterval = setInterval(()=>{
+      timerSeconds--;
+      renderTimer();
+      if(timerSeconds<=0){
+        clearInterval(timerInterval); timerInterval=null;
+        onTimerFinish();
+      }
+    },1000);
+  });
+  document.getElementById('timerPause').addEventListener('click', ()=>{
+    clearInterval(timerInterval); timerInterval=null;
+  });
+  document.getElementById('timerReset').addEventListener('click', ()=>{
+    clearInterval(timerInterval); timerInterval=null;
+    timerSeconds = timerTotal;
+    renderTimer();
+  });
+  function beep(){
+    try{
+      const ctx = new (window.AudioContext||window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 700; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.15, ctx.currentTime);
+      o.start(); o.stop(ctx.currentTime + 0.35);
+    }catch(e){}
+  }
+  function onTimerFinish(){
+    beep();
+    const mins = Math.round(timerTotal/60);
+    document.getElementById('timerLogMins').textContent = mins;
+    document.getElementById('timerLogCta').classList.add('show');
+    document.getElementById('fDate').value = todayStr();
+    document.getElementById('fMinutes').value = mins;
+    document.getElementById('fSubject').focus();
+    timerSeconds = timerTotal;
+    renderTimer();
+  }
+  renderTimer();
+
+  // ---------- computed stats ----------
+  function entriesByDate(){
+    const map = {};
+    state.entries.forEach(e=>{
+      if(!map[e.date]) map[e.date] = [];
+      map[e.date].push(e);
+    });
+    return map;
+  }
+  function minutesForDate(map, date){
+    return (map[date]||[]).reduce((s,e)=>s+e.minutes,0);
+  }
+  function computeStreaks(map){
+    const dIdx = currentDayIndex();
+    const effectiveIdx = Math.min(dIdx, state.totalDays);
+    // build status array for days 1..effectiveIdx (only days that have occurred, i.e. date <= today)
+    const statuses = [];
+    for(let i=1;i<=effectiveIdx;i++){
+      const date = addDays(state.startDate, i-1);
+      if(date > todayStr()) break;
+      statuses.push(minutesForDate(map,date) > 0);
+    }
+    // longest run
+    let longest=0, run=0;
+    statuses.forEach(s=>{ if(s){ run++; longest=Math.max(longest,run); } else run=0; });
+    // current streak: from the end, count backward while true, but if today has no entry, start from yesterday
+    let current=0;
+    let arr = statuses.slice();
+    const todayHas = minutesForDate(map, todayStr()) > 0;
+    if(!todayHas && arr.length>0) arr = arr.slice(0,-1); // drop today if empty, don't break streak yet
+    for(let i=arr.length-1;i>=0;i--){
+      if(arr[i]) current++; else break;
+    }
+    return {current, longest};
+  }
+
+  // ---------- render: hero ----------
+  function renderHero(map){
+    const dIdx = currentDayIndex();
+    const dispIdx = Math.max(1, Math.min(dIdx, state.totalDays));
+    document.getElementById('dayIndexBig').textContent = dispIdx;
+    document.getElementById('totalDaysBig').textContent = state.totalDays;
+    document.getElementById('totalDaysLabel').textContent = state.totalDays;
+    document.getElementById('ledgerTitleDays').textContent = state.totalDays;
+    const {current, longest} = computeStreaks(map);
+    document.getElementById('statStreak').textContent = current;
+    document.getElementById('statLongest').textContent = longest;
+    const totalMin = state.entries.reduce((s,e)=>s+e.minutes,0);
+    document.getElementById('statHours').textContent = (totalMin/60).toFixed(1);
+    const daysWithData = Object.keys(map).length;
+    document.getElementById('statAvg').textContent = daysWithData ? Math.round(totalMin/daysWithData) : 0;
+  }
+
+  // ---------- render: ledger grid ----------
+  function renderLedger(map){
+    const grid = document.getElementById('ledgerGrid');
+    grid.innerHTML = '';
+    const total = state.totalDays;
+    const milestones = milestoneList();
+    for(let i=1;i<=total;i++){
+      const date = addDays(state.startDate, i-1);
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.textContent = i;
+      cell.title = date;
+      const isFuture = date > todayStr();
+      const isToday = date === todayStr();
+      if(isFuture){
+        cell.classList.add('future');
+      } else {
+        const mins = minutesForDate(map, date);
+        if(mins <= 0) cell.classList.add('missed');
+        else if(mins >= state.dailyTargetMinutes) cell.classList.add('hit');
+        else cell.classList.add('partial');
+      }
+      if(isToday) cell.classList.add('today');
+      if(milestones.includes(i)){
+        const tick = document.createElement('span');
+        tick.className = 'milestone-tick';
+        cell.appendChild(tick);
+      }
+      grid.appendChild(cell);
+    }
+  }
+
+  // ---------- render: week bars ----------
+  function renderWeek(map){
+    const container = document.getElementById('weekBars');
+    container.innerHTML = '';
+    const days = [];
+    for(let i=6;i>=0;i--) days.push(addDays(todayStr(), -i));
+    const maxMin = Math.max(60, ...days.map(d=>minutesForDate(map,d)));
+    days.forEach(d=>{
+      const mins = minutesForDate(map,d);
+      const col = document.createElement('div');
+      col.className = 'week-bar-col';
+      const heightPct = Math.max(2, (mins/maxMin)*100);
+      const dt = parseDate(d);
+      const label = dt.toLocaleDateString(undefined,{weekday:'short'});
+      col.innerHTML = `
+        <div class="week-bar-min">${mins||''}</div>
+        <div class="week-bar" style="height:${heightPct}%"></div>
+        <div class="week-bar-label">${label}</div>`;
+      container.appendChild(col);
+    });
+  }
+
+  // ---------- render: subject pie ----------
+  function renderPie(){
+    const wrap = document.getElementById('pieWrap');
+    const bySubject = {};
+    state.entries.forEach(e=>{ bySubject[e.subject] = (bySubject[e.subject]||0) + e.minutes; });
+    const subjects = Object.keys(bySubject);
+    if(subjects.length === 0){
+      wrap.innerHTML = '<p class="empty-note">Log a few entries to see your subject breakdown.</p>';
+      return;
+    }
+    const total = subjects.reduce((s,k)=>s+bySubject[k],0);
+    let acc = 0;
+    const stops = subjects.map((s)=>{
+      const pct = bySubject[s]/total*100;
+      const start = acc, end = acc+pct;
+      acc = end;
+      return `${colorForSubject(s)} ${start}% ${end}%`;
+    }).join(', ');
+    wrap.innerHTML = `
+      <div class="pie" style="background:conic-gradient(${stops});"></div>
+      <div class="pie-legend">${subjects.map((s)=>`
+        <div class="pie-legend-item">
+          <span class="dot" style="background:${colorForSubject(s)}"></span>
+          ${escapeHtml(s)}
+          <span class="amt">${(bySubject[s]/60).toFixed(1)}h</span>
+        </div>`).join('')}
+      </div>`;
+  }
+
+  // ---------- render: focus areas (weekly balance per subject) ----------
+  function renderFocusAreas(map){
+    const container = document.getElementById('focusAreas');
+    const visible = CORE_SUBJECTS.filter(s => !s.optional || state.showCS);
+    const days = [];
+    for(let i=6;i>=0;i--) days.push(addDays(todayStr(), -i));
+    container.innerHTML = visible.map(s=>{
+      const weekMinutes = days.reduce((sum,d)=>{
+        const entries = map[d] || [];
+        return sum + entries.filter(e=>e.subject===s.name).reduce((x,e)=>x+e.minutes,0);
+      },0);
+      const target = state.subjectTargets[s.name] ?? 300;
+      const pct = target>0 ? Math.min(100, Math.round(weekMinutes/target*100)) : 0;
+      return `
+        <div class="focus-item">
+          <div class="focus-top">
+            <span class="fname"><span class="dot" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>
+            <span class="famt">${weekMinutes} / ${target} min</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${s.color}"></div></div>
+        </div>`;
+    }).join('');
+  }
+
+  // ---------- render: entries list ----------
+  function renderEntries(){
+    const listEl = document.getElementById('entriesList');
+    const filterSubject = document.getElementById('filterSubject').value;
+    const search = document.getElementById('searchEntries').value.toLowerCase();
+    let entries = [...state.entries].sort((a,b)=> b.date.localeCompare(a.date));
+    if(filterSubject) entries = entries.filter(e=>e.subject===filterSubject);
+    if(search) entries = entries.filter(e =>
+      (e.notes||'').toLowerCase().includes(search) ||
+      (e.completed||'').toLowerCase().includes(search) ||
+      (e.reflection||'').toLowerCase().includes(search)
+    );
+    if(entries.length===0){
+      listEl.innerHTML = '<p class="empty-note">No entries yet. Log your first study session above.</p>';
+      return;
+    }
+    listEl.innerHTML = entries.map(e=>`
+      <div class="entry">
+        <div class="entry-top">
+          <div><span class="entry-date">${e.date}</span><span class="entry-subject">${escapeHtml(e.subject)}</span></div>
+          <div class="entry-minutes">${e.minutes} min</div>
+        </div>
+        <div class="entry-body">
+          ${e.completed ? `<div class="completed">✓ ${escapeHtml(e.completed)}</div>` : ''}
+          ${e.notes ? `<div class="notes">${escapeHtml(e.notes)}</div>` : ''}
+          ${e.reflection ? `<div class="reflection">Reflection: ${escapeHtml(e.reflection)}</div>` : ''}
+        </div>
+        <div class="entry-actions" style="margin-top:10px;">
+          <button class="ghost small" onclick="window.__editEntry('${e.id}')">Edit</button>
+          <button class="ghost small danger-btn" onclick="window.__deleteEntry('${e.id}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  window.__editEntry = startEdit;
+  window.__deleteEntry = deleteEntry;
+
+  function renderSubjectOptions(){
+    const subjects = [...new Set(state.entries.map(e=>e.subject))].sort();
+    const datalist = document.getElementById('subjectList');
+    datalist.innerHTML = subjects.map(s=>`<option value="${escapeHtml(s)}">`).join('');
+    const filterSel = document.getElementById('filterSubject');
+    const currentVal = filterSel.value;
+    filterSel.innerHTML = '<option value="">All subjects</option>' + subjects.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+    filterSel.value = currentVal;
+  }
+
+  // ---------- render: milestones ----------
+  function milestoneList(){
+    // every 10 days, plus the final day of the challenge if it doesn't land on a multiple of 10
+    const list = [];
+    for(let m=10; m<state.totalDays; m+=10) list.push(m);
+    list.push(state.totalDays);
+    return list;
+  }
+  function renderMilestones(){
+    const dIdx = currentDayIndex();
+    const row = document.getElementById('milestoneRow');
+    const milestones = milestoneList();
+    row.innerHTML = milestones.map(m=>{
+      const reached = dIdx >= m;
+      return `<div class="milestone-badge ${reached?'reached':''}">${reached?'✓ ':''}Day ${m}</div>`;
+    }).join('');
+    const cert = document.getElementById('certificate');
+    if(dIdx >= state.totalDays){
+      cert.style.display = 'block';
+      const totalMin = state.entries.reduce((s,e)=>s+e.minutes,0);
+      document.getElementById('certStats').textContent =
+        `Completed on ${todayStr()} — ${state.totalDays} days, ${(totalMin/60).toFixed(1)} total hours logged.`;
+    } else {
+      cert.style.display = 'none';
+    }
+  }
+  document.getElementById('printCert').addEventListener('click', ()=>window.print());
+
+  // ---------- filters ----------
+  document.getElementById('filterSubject').addEventListener('change', renderEntries);
+  document.getElementById('searchEntries').addEventListener('input', renderEntries);
+
+  // ---------- export / import ----------
+  function download(filename, content, type){
+    const blob = new Blob([content], {type});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+  document.getElementById('exportJson').addEventListener('click', ()=>{
+    download('study-ledger-backup.json', JSON.stringify(state, null, 2), 'application/json');
+  });
+  document.getElementById('exportCsv').addEventListener('click', ()=>{
+    const header = 'date,subject,minutes,completed,notes,reflection\n';
+    const rows = state.entries.map(e=>[e.date,e.subject,e.minutes,e.completed,e.notes,e.reflection]
+      .map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    download('study-ledger-entries.csv', header+rows, 'text/csv');
+  });
+  document.getElementById('importBtn').addEventListener('click', ()=>{
+    document.getElementById('importFile').click();
+  });
+  document.getElementById('importFile').addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try{
+        const data = JSON.parse(reader.result);
+        if(!data.entries || !Array.isArray(data.entries)) throw new Error('bad format');
+        if(!confirm('This will replace your current data with the imported file. Continue?')) return;
+        state = {
+          startDate: data.startDate || todayStr(),
+          totalDays: data.totalDays || 90,
+          dailyTargetMinutes: data.dailyTargetMinutes || 60,
+          why: data.why || '',
+          theme: data.theme || 'dark',
+          showCS: data.showCS === undefined ? true : data.showCS,
+          subjectTargets: data.subjectTargets || {'DSA':300,'Web Development':300,'Python':300,'CS Fundamentals':180},
+          entries: data.entries
+        };
+        saveState();
+        document.getElementById('startDate').value = state.startDate;
+        document.getElementById('totalDaysInput').value = state.totalDays;
+        document.getElementById('dailyTarget').value = state.dailyTargetMinutes;
+        document.getElementById('whyText').value = state.why;
+        document.getElementById('showCsToggle').checked = state.showCS;
+        document.body.classList.toggle('light', state.theme==='light');
+        renderAll();
+      }catch(err){
+        alert('Could not import this file — make sure it is a JSON export from this app.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+  document.getElementById('resetAll').addEventListener('click', ()=>{
+    if(!confirm('This will permanently delete all your logged data. Continue?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = loadState();
+    document.getElementById('startDate').value = state.startDate;
+    document.getElementById('totalDaysInput').value = state.totalDays;
+    document.getElementById('dailyTarget').value = state.dailyTargetMinutes;
+    document.getElementById('whyText').value = state.why;
+    document.getElementById('showCsToggle').checked = state.showCS;
+    document.body.classList.remove('light');
+    renderAll();
+  });
+
+  // ---------- utils ----------
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function renderAll(){
+    const map = entriesByDate();
+    renderHero(map);
+    renderLedger(map);
+    renderWeek(map);
+    renderPie();
+    renderFocusAreas(map);
+    renderSubjectOptions();
+    renderSubjectChips();
+    renderWeeklyTargetInputs();
+    renderEntries();
+    renderMilestones();
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
